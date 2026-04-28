@@ -1,0 +1,16 @@
+{
+  "objective": "multiclass",
+  "metric": "multi_logloss",
+  "learning_rate": 0.04,
+  "num_leaves": 63,
+  "feature_fraction": 0.9,
+  "bagging_fraction": 0.9,
+  "bagging_freq": 1,
+  "min_data_in_leaf": 10,
+  "num_boost_round": 800,
+  "early_stopping_rounds": 50,
+  "validation_fraction": 0.2,
+  "min_validation_rows": 100,
+  "seed": 2026,
+  "verbosity": -1
+}

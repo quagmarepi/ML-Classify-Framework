@@ -1,0 +1,35 @@
+{
+  "columns": {
+    "schema_idx": 0,
+    "table_name_idx": 1,
+    "table_comment_idx": 6,
+    "column_name_idx": 7,
+    "column_comment_idx": 13,
+    "label_idx": 14,
+    "column_type_idx": 17,
+    "column_length_idx": 18
+  },
+  "hash": {
+    "dimension_per_field": 128,
+    "seed": "lightgbm_preprocess_v1"
+  },
+  "text_features": [
+    {
+      "source": "table_name",
+      "alias": "tn"
+    },
+    {
+      "source": "table_comment",
+      "alias": "tc"
+    },
+    {
+      "source": "column_name",
+      "alias": "cn"
+    },
+    {
+      "source": "column_comment",
+      "alias": "cc"
+    }
+  ]
+}
+

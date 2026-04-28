@@ -1,0 +1,10 @@
+第一行永远是标题行，标题的文字与下面描述无法一一对应，以列的序号为准，数据从第二行开始
+A列-schema：表的数据库名
+B列-tableName：表名称
+G列-tableComment：表注释
+H列-columnName：字段名称
+N列-columnComment：字段注释
+R列-columnType：字段类型
+S列-columnLength：字段长度
+T列-sampleData：抽样数据，存在多个，以逗号分隔
+O列-label：标签
