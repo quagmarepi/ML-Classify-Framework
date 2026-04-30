@@ -1,0 +1,28 @@
+{
+  "input_excel": "C:\\Users\\jimmy01\\Desktop\\2026自动打标研究\\data\\raw\\预测数据集_人工数据集.xlsx",
+  "input_model": "C:\\Users\\jimmy01\\Desktop\\2026自动打标研究\\models\\textcnn_m2.pt",
+  "input_txt": "C:\\Users\\jimmy01\\Desktop\\2026自动打标研究\\data\\processed\\textcnn_predict_预测数据集_人工数据集.txt",
+  "output_csv": "C:\\Users\\jimmy01\\Desktop\\2026自动打标研究\\data\\processed\\textcnn_predict_预测数据集_人工数据集_acc0.7643_loss0.4342.csv",
+  "rows": 140,
+  "columns": 5,
+  "prediction_distribution": {
+    "other": 14,
+    "保单编号": 9,
+    "被保人健康信息": 21,
+    "保单保额金额": 10,
+    "保单保费金额": 5,
+    "客户风险评分": 10,
+    "保单类型": 11,
+    "保单理赔编号": 9,
+    "合同编号": 12,
+    "员工姓名": 8,
+    "客户类型": 7,
+    "客户联系地址": 7,
+    "客户证件号码": 10,
+    "客户证件有效期": 7
+  },
+  "compared_rows": 140,
+  "unmapped_true_label_rows": 0,
+  "accuracy": "0.7643",
+  "avg_loss": "0.4342"
+}

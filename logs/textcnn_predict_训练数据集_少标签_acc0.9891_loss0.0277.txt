@@ -1,0 +1,28 @@
+{
+  "input_excel": "C:\\Users\\jimmy01\\Desktop\\2026自动打标研究\\data\\raw\\训练数据集_少标签.xlsx",
+  "input_model": "C:\\Users\\jimmy01\\Desktop\\2026自动打标研究\\models\\textcnn_m2.pt",
+  "input_txt": "C:\\Users\\jimmy01\\Desktop\\2026自动打标研究\\data\\processed\\textcnn_predict_训练数据集_少标签.txt",
+  "output_csv": "C:\\Users\\jimmy01\\Desktop\\2026自动打标研究\\data\\processed\\textcnn_predict_训练数据集_少标签_acc0.9891_loss0.0277.csv",
+  "rows": 1284,
+  "columns": 5,
+  "prediction_distribution": {
+    "客户证件号码": 29,
+    "员工姓名": 203,
+    "客户类型": 45,
+    "合同编号": 57,
+    "客户风险评分": 182,
+    "保单保费金额": 56,
+    "保单编号": 126,
+    "保单类型": 62,
+    "保单保额金额": 41,
+    "客户证件有效期": 47,
+    "被保人健康信息": 72,
+    "客户联系地址": 42,
+    "other": 296,
+    "保单理赔编号": 26
+  },
+  "compared_rows": 1284,
+  "unmapped_true_label_rows": 0,
+  "accuracy": "0.9891",
+  "avg_loss": "0.0277"
+}

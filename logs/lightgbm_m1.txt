@@ -1,0 +1,77 @@
+{
+  "missioncode": "m1",
+  "input_excel": "C:\\Users\\jimmy01\\Desktop\\2026自动打标研究\\data\\raw\\训练数据集_少标签.xlsx",
+  "output_csv": "lightgbm_m1.csv",
+  "output_log": "lightgbm_m1.txt",
+  "rows": 1284,
+  "columns": 533,
+  "base_columns": [
+    "label",
+    "schema",
+    "column_type",
+    "column_length"
+  ],
+  "sample_data_features": [
+    "sample_f1_min_length",
+    "sample_f2_max_length",
+    "sample_f3_length_range",
+    "sample_f4_has_chinese",
+    "sample_f5_only_chinese",
+    "sample_f6_has_english",
+    "sample_f7_only_english",
+    "sample_f8_has_number",
+    "sample_f9_only_number",
+    "sample_f10_has_duplicate",
+    "sample_f11_has_dot",
+    "sample_f12_has_slash",
+    "sample_f13_has_backslash",
+    "sample_f14_has_hyphen",
+    "sample_f15_has_underscore",
+    "sample_f16_has_colon",
+    "sample_f17_has_space"
+  ],
+  "sample_data_non_missing_count": 1023,
+  "hash": {
+    "dimension_per_field": 128,
+    "fields": [
+      "tn",
+      "tc",
+      "cn",
+      "cc"
+    ],
+    "total_hash_columns": 512,
+    "seed": "lightgbm_preprocess_v1"
+  },
+  "encoding_mapping": {
+    "label": {
+      "0": "客户证件号码",
+      "1": "员工姓名",
+      "2": "客户类型",
+      "3": "合同编号",
+      "4": "客户风险评分",
+      "5": "保单保费金额",
+      "6": "保单编号",
+      "7": "保单类型",
+      "8": "保单保额金额",
+      "9": "客户证件有效期",
+      "10": "被保人健康信息",
+      "11": "客户联系地址",
+      "12": "保单理赔编号",
+      "13": "other"
+    },
+    "schema": {
+      "0": "mysql"
+    },
+    "column_type": {
+      "0": "VARCHAR",
+      "1": "INT",
+      "2": "DECIMAL",
+      "3": "DATETIME",
+      "4": "BLOB",
+      "5": "CHAR",
+      "6": "TIME",
+      "7": "TEXT",
+      "8": "DATE"
+    }
+  }
+}

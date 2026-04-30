@@ -1,0 +1,25 @@
+{
+  "missioncode": "m1",
+  "input_excel": "C:\\Users\\jimmy01\\Desktop\\2026自动打标研究\\data\\raw\\预测数据集_人工数据集.xlsx",
+  "input_model": "C:\\Users\\jimmy01\\Desktop\\2026自动打标研究\\models\\lightgbm_m1.txt",
+  "validate_input_csv": "lightgbm_m1_validate_input.csv",
+  "output_csv": "lightgbm_m1_validate_pred_acc0.3857.csv",
+  "accuracy": 0.38571428571428573,
+  "correct_rows": 54,
+  "compared_rows": 140,
+  "prediction_distribution": {
+    "6": 19,
+    "7": 6,
+    "9": 1,
+    "10": 9,
+    "11": 3,
+    "13": 6,
+    "15": 1,
+    "37": 3,
+    "44": 11,
+    "58": 1,
+    "118": 80
+  },
+  "rows": 140,
+  "columns": 1046
+}

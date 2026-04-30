@@ -1,0 +1,20 @@
+{
+  "train": {
+    "epochs": 50,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "embedding_dim": 128,
+    "num_filters": 128,
+    "kernel_sizes": [2, 3, 4],
+    "dropout": 0.5,
+    "max_seq_len": 32,
+    "max_vocab_size": 50000,
+    "min_freq": 1,
+    "validation_fraction": 0.1,
+    "min_validation_rows": 100,
+    "seed": 2026,
+    "patience": 5,
+    "grad_clip": 5.0,
+    "device": "auto"
+  }
+}

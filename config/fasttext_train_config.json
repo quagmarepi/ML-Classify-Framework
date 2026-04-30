@@ -1,0 +1,13 @@
+{
+  "train": {
+    "epoch": 30,
+    "lr": 0.5,
+    "wordNgrams": 2
+  },
+  "runtime": {
+    "temp_prefix_train": "ft_train_",
+    "temp_prefix_predict": "ft_predict_",
+    "predict_k": 1
+  }
+}
+

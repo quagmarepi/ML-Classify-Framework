@@ -1,0 +1,26 @@
+{
+  "columns": {
+	"schema_idx": 0,
+	"table_name_idx": 1,
+	"table_comment_idx": 6,
+	"column_name_idx": 7,
+	"column_comment_idx": 13,
+	"label_idx": 14,
+	"column_type_idx": 17,
+	"column_length_idx": 18
+  },
+  "prefixes": {
+	"db": "db__",
+	"tbl": "tbl__",
+	"tbl_cmt": "tbl_cmt__",
+	"col": "col__",
+	"col_cmt": "col_cmt__",
+	"typ": "typ__",
+	"len": "len__"
+  },
+  "normalize": {
+	"lowercase_english": true,
+	"remove_internal_spaces": true
+  }
+}
+
