@@ -4,7 +4,7 @@ import json
 import re
 from importlib import metadata
 from pathlib import Path
-from typing import Dict, Tuple
+from typing import Dict, List, Tuple
 
 import pandas as pd
 
@@ -13,6 +13,44 @@ from src.lightgbm.io_utils import write_outputs
 
 
 MIN_OPENPYXL_VERSION = "3.1.5"
+_SAMPLE_SPLIT_PATTERN = re.compile(r"[,，]")
+_CHINESE_PATTERN = re.compile(r"[\u4e00-\u9fff]")
+_CHINESE_ONLY_PATTERN = re.compile(r"^[\u4e00-\u9fff]+$")
+_ENGLISH_PATTERN = re.compile(r"[A-Za-z]")
+_ENGLISH_ONLY_PATTERN = re.compile(r"^[A-Za-z]+$")
+_NUMBER_PATTERN = re.compile(r"\d")
+_NUMBER_ONLY_PATTERN = re.compile(r"^\d+$")
+
+
+SAMPLE_FEATURE_NAMES = [
+    "sample_f1_min_length",
+    "sample_f2_max_length",
+    "sample_f3_length_range",
+    "sample_f4_has_chinese",
+    "sample_f5_only_chinese",
+    "sample_f6_has_english",
+    "sample_f7_only_english",
+    "sample_f8_has_number",
+    "sample_f9_only_number",
+    "sample_f10_has_duplicate",
+    "sample_f11_has_dot",
+    "sample_f12_has_slash",
+    "sample_f13_has_backslash",
+    "sample_f14_has_hyphen",
+    "sample_f15_has_underscore",
+    "sample_f16_has_colon",
+    "sample_f17_has_space",
+]
+
+
+def _normalize_cell_value(value: object) -> object:
+    if pd.isna(value):
+        return pd.NA
+
+    text = str(value).strip()
+    if not text:
+        return pd.NA
+    return text
 
 
 def _version_tuple(version_text: str) -> Tuple[int, int, int]:
@@ -66,6 +104,7 @@ def _load_columns(excel_path: Path, column_config: Dict[str, int]) -> pd.DataFra
         "label": column_config["label_idx"],
         "column_type": column_config["column_type_idx"],
         "column_length": column_config["column_length_idx"],
+        "sample_data": column_config["sample_data_idx"],
     }
 
     max_idx = max(idx_map.values())
@@ -73,7 +112,7 @@ def _load_columns(excel_path: Path, column_config: Dict[str, int]) -> pd.DataFra
         raise ValueError(f"Excel列数不足，至少需要到第{max_idx + 1}列。")
 
     result = pd.DataFrame({
-        key: dataframe.iloc[:, idx].fillna("").astype(str).str.strip() for key, idx in idx_map.items()
+        key: dataframe.iloc[:, idx].map(_normalize_cell_value) for key, idx in idx_map.items()
     })
     return result
 
@@ -82,13 +121,22 @@ def _encode_series(series: pd.Series) -> Tuple[pd.Series, Dict[str, str]]:
     value_to_id: Dict[str, int] = {}
     encoded_values = []
 
-    for value in series.fillna("").astype(str):
+    for raw_value in series:
+        if pd.isna(raw_value):
+            encoded_values.append(pd.NA)
+            continue
+
+        value = str(raw_value).strip()
+        if not value:
+            encoded_values.append(pd.NA)
+            continue
+
         if value not in value_to_id:
             value_to_id[value] = len(value_to_id)
         encoded_values.append(value_to_id[value])
 
     id_to_value = {str(idx): value for value, idx in value_to_id.items()}
-    return pd.Series(encoded_values, index=series.index, dtype="int64"), id_to_value
+    return pd.Series(encoded_values, index=series.index, dtype="Int64"), id_to_value
 
 
 def _parse_column_length_value(raw_value: str) -> int | float | None:
@@ -116,6 +164,95 @@ def _parse_column_length_series(series: pd.Series) -> pd.Series:
     return series.apply(_parse_column_length_value)
 
 
+def _split_sample_values(raw_value: str) -> List[str]:
+    text = str(raw_value).strip()
+    if not text:
+        return []
+    return [item.strip() for item in _SAMPLE_SPLIT_PATTERN.split(text) if item and item.strip()]
+
+
+def _build_sample_data_features(series: pd.Series) -> pd.DataFrame:
+    rows = []
+
+    for raw_value in series:
+        if pd.isna(raw_value) or not str(raw_value).strip():
+            rows.append({
+                "sample_f1_min_length": pd.NA,
+                "sample_f2_max_length": pd.NA,
+                "sample_f3_length_range": pd.NA,
+                "sample_f4_has_chinese": pd.NA,
+                "sample_f5_only_chinese": pd.NA,
+                "sample_f6_has_english": pd.NA,
+                "sample_f7_only_english": pd.NA,
+                "sample_f8_has_number": pd.NA,
+                "sample_f9_only_number": pd.NA,
+                "sample_f10_has_duplicate": pd.NA,
+                "sample_f11_has_dot": pd.NA,
+                "sample_f12_has_slash": pd.NA,
+                "sample_f13_has_backslash": pd.NA,
+                "sample_f14_has_hyphen": pd.NA,
+                "sample_f15_has_underscore": pd.NA,
+                "sample_f16_has_colon": pd.NA,
+                "sample_f17_has_space": pd.NA,
+            })
+            continue
+
+        items = _split_sample_values(raw_value)
+        if not items:
+            rows.append({
+                "sample_f1_min_length": pd.NA,
+                "sample_f2_max_length": pd.NA,
+                "sample_f3_length_range": pd.NA,
+                "sample_f4_has_chinese": pd.NA,
+                "sample_f5_only_chinese": pd.NA,
+                "sample_f6_has_english": pd.NA,
+                "sample_f7_only_english": pd.NA,
+                "sample_f8_has_number": pd.NA,
+                "sample_f9_only_number": pd.NA,
+                "sample_f10_has_duplicate": pd.NA,
+                "sample_f11_has_dot": pd.NA,
+                "sample_f12_has_slash": pd.NA,
+                "sample_f13_has_backslash": pd.NA,
+                "sample_f14_has_hyphen": pd.NA,
+                "sample_f15_has_underscore": pd.NA,
+                "sample_f16_has_colon": pd.NA,
+                "sample_f17_has_space": pd.NA,
+            })
+            continue
+
+        lengths = [len(item) for item in items]
+        has_chinese = any(_CHINESE_PATTERN.search(item) for item in items)
+        only_chinese = any(_CHINESE_ONLY_PATTERN.fullmatch(item) for item in items)
+        has_english = any(_ENGLISH_PATTERN.search(item) for item in items)
+        only_english = any(_ENGLISH_ONLY_PATTERN.fullmatch(item) for item in items)
+        has_number = any(_NUMBER_PATTERN.search(item) for item in items)
+        only_number = any(_NUMBER_ONLY_PATTERN.fullmatch(item) for item in items)
+
+        rows.append(
+            {
+                "sample_f1_min_length": min(lengths) if lengths else 0,
+                "sample_f2_max_length": max(lengths) if lengths else 0,
+                "sample_f3_length_range": (max(lengths) - min(lengths)) if lengths else 0,
+                "sample_f4_has_chinese": int(has_chinese),
+                "sample_f5_only_chinese": int(only_chinese),
+                "sample_f6_has_english": int(has_english),
+                "sample_f7_only_english": int(only_english),
+                "sample_f8_has_number": int(has_number),
+                "sample_f9_only_number": int(only_number),
+                "sample_f10_has_duplicate": int(bool(items) and len(set(items)) < len(items)),
+                "sample_f11_has_dot": int(any("." in item for item in items)),
+                "sample_f12_has_slash": int(any("/" in item for item in items)),
+                "sample_f13_has_backslash": int(any("\\" in item for item in items)),
+                "sample_f14_has_hyphen": int(any("-" in item for item in items)),
+                "sample_f15_has_underscore": int(any("_" in item for item in items)),
+                "sample_f16_has_colon": int(any(":" in item for item in items)),
+                "sample_f17_has_space": int(any(" " in item for item in items)),
+            }
+        )
+
+    return pd.DataFrame(rows, index=series.index).astype("Int64")
+
+
 def _load_mission_log(project_root: Path, missioncode: str) -> Dict:
     log_path = project_root / "logs" / f"lightgbm_{missioncode}.txt"
     if not log_path.exists():
@@ -128,8 +265,16 @@ def _encode_series_with_mapping(series: pd.Series, id_to_value: Dict[str, str], 
     encoded_values = []
     unknown_values = set()
 
-    for raw_value in series.fillna("").astype(str):
-        value = raw_value.strip()
+    for raw_value in series:
+        if pd.isna(raw_value):
+            encoded_values.append(pd.NA)
+            continue
+
+        value = str(raw_value).strip()
+        if not value:
+            encoded_values.append(pd.NA)
+            continue
+
         if value not in value_to_id:
             unknown_values.add(value)
             encoded_values.append(None)
@@ -140,7 +285,7 @@ def _encode_series_with_mapping(series: pd.Series, id_to_value: Dict[str, str], 
         sample = ", ".join(repr(item) for item in sorted(unknown_values)[:5])
         raise ValueError(f"字段 {field_name} 存在映射外取值：{sample}")
 
-    return pd.Series(encoded_values, index=series.index, dtype="int64")
+    return pd.Series(encoded_values, index=series.index, dtype="Int64")
 
 
 def _decode_label_ids(label_ids: pd.Series, id_to_value: Dict[str, str]) -> pd.Series:
@@ -163,7 +308,7 @@ def _build_feature_dataframe(
     if require_label_mapping:
         label_encoded = _encode_series_with_mapping(base_df["label"], encoding_mapping["label"], "label")
     else:
-        label_encoded = pd.Series([0] * len(base_df), index=base_df.index, dtype="int64")
+        label_encoded = pd.Series([pd.NA] * len(base_df), index=base_df.index, dtype="Int64")
     schema_encoded = _encode_series_with_mapping(base_df["schema"], encoding_mapping["schema"], "schema")
     type_encoded = _encode_series_with_mapping(base_df["column_type"], encoding_mapping["column_type"], "column_type")
 
@@ -175,13 +320,10 @@ def _build_feature_dataframe(
             "column_length": _parse_column_length_series(base_df["column_length"]),
         }
     )
+    sample_features = _build_sample_data_features(base_df["sample_data"])
 
     hash_dim = int(cfg["hash"]["dimension_per_field"])
     hash_seed = str(cfg["hash"]["seed"])
-    num_text_features = len(cfg.get("text_features", []))
-    num_text_features = len(cfg.get("text_features", []))
-    num_text_features = len(cfg.get("text_features", []))
-    num_text_features = len(cfg.get("text_features", []))
     hash_features = build_hashed_feature_dataframe(
         dataframe=base_df,
         text_features=cfg["text_features"],
@@ -189,10 +331,8 @@ def _build_feature_dataframe(
         seed=hash_seed,
     )
 
-    output_df = pd.concat([base_features, hash_features], axis=1)
-    # compute expected columns dynamically: 4 base columns + num_text_features * hash_dim
-    num_text_features = len(cfg.get("text_features", []))
-    expected_columns = 4 + num_text_features * hash_dim
+    output_df = pd.concat([base_features, sample_features, hash_features], axis=1)
+    expected_columns = base_features.shape[1] + sample_features.shape[1] + hash_features.shape[1]
     if output_df.shape[1] != expected_columns:
         raise ValueError(
             f"输出列数错误，期望{expected_columns}列，实际为{output_df.shape[1]}列。"
@@ -464,6 +604,8 @@ def run_lightgbm_preprocess(excel_path: Path, missioncode: str) -> Dict[str, str
         "rows": int(output_df.shape[0]),
         "columns": int(output_df.shape[1]),
         "base_columns": ["label", "schema", "column_type", "column_length"],
+        "sample_data_features": SAMPLE_FEATURE_NAMES,
+        "sample_data_non_missing_count": int(base_df["sample_data"].notna().sum()),
         "hash": {
             "dimension_per_field": hash_dim,
             "fields": [feature["alias"] for feature in cfg["text_features"]],

@@ -9,7 +9,7 @@
   "min_data_in_leaf": 10,
   "num_boost_round": 800,
   "early_stopping_rounds": 50,
-  "validation_fraction": 0.2,
+  "validation_fraction": 0.1,
   "min_validation_rows": 100,
   "seed": 2026,
   "verbosity": -1

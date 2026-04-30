@@ -2,7 +2,7 @@
 文件类型限制：在 src/ 各子目录下，只允许创建 .py 文件。
 职责分离（SOC）：
     src：存放核心代码
-    data: 存放数据集(raw原始、processed推理后)
+    data: 存放数据集(raw原始、processed推理后,数据集结构参考“能从EXCEL中读取的信息.txt”)
     config: 配置文件，所有可配置的信息都要在这里写明。
     models:训练的模型文件
     logs：日志存放

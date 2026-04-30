@@ -7,7 +7,8 @@
     "column_comment_idx": 13,
     "label_idx": 14,
     "column_type_idx": 17,
-    "column_length_idx": 18
+    "column_length_idx": 18,
+    "sample_data_idx": 19
   },
   "hash": {
     "dimension_per_field": 128,

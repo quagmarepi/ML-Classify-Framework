@@ -1,5 +1,9 @@
-pandas>=2.0.0
-openpyxl>=3.1.5
-numpy>=1.24.0
-lightgbm>=4.0.0
-
+pandas
+openpyxl
+jieba
+wordninja
+fasttext-wheel
+tqdm
+lightgbm
+numpy==1.26.4
+torch
